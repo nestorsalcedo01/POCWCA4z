@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Implementación Técnica: IBM watsonx Code Assistant for z</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for a technical look and feel */
+        :root {
+            --color-primary: #1e3a8a; /* Dark Blue - IBM style */
+            --color-secondary: #f3f4f6; /* Light Gray */
+            --color-accent: #3b82f6; /* Blue for highlights */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-secondary);
+            line-height: 1.6;
+        }
+        .header-bg {
+            background-color: var(--color-primary);
+        }
+        .section-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-xl */
+            border-left: 4px solid var(--color-accent);
+        }
+        .list-style-decimal li {
+            counter-increment: list-counter;
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .list-style-decimal li::before {
+            content: counter(list-counter) ".";
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+            color: var(--color-accent);
+        }
+        .subheader {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header-bg text-white py-12 mb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Guía de Implementación Técnica:</h1>
+            <h2 class="text-xl sm:text-2xl font-light mt-1">IBM watsonx Code Assistant for z (WCA4z)</h2>
+            <p class="mt-4 text-gray-300">Documento de Referencia para Entornos de Prueba de Concepto (PoC) y Evaluación.</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 pb-12">
+
+        <!-- Introducción y Arquitectura General -->
+        <section id="introduccion" class="section-card">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Introducción y Arquitectura General</h3>
+            <p class="mb-4 text-gray-600">Este documento sirve como una guía técnica de referencia para la instalación, configuración e interconexión de todos los componentes que conforman la solución IBM watsonx Code Assistant for z (WCA4z). Su propósito es ofrecer un recorrido estructurado y detallado para especialistas de TI, programadores de sistemas y arquitectos de soluciones responsables de desplegar la plataforma. Es importante destacar que esta guía está diseñada para entornos de Prueba de Concepto (PoC) o evaluación, y no debe sustituir la documentación oficial de IBM para implementaciones en producción. A través de instrucciones paso a paso, se abordan los prerrequisitos, la instalación en cada plataforma y la validación funcional del entorno integrado.</p>
+
+            <p class="mb-6 text-gray-600">La arquitectura de WCA4z es una solución distribuida que integra componentes en plataformas Windows, Linux y z/OS para ofrecer un ciclo completo de modernización de aplicaciones. La solución se fundamenta en tres pilares funcionales: Understand, Refactor y Optimization, cada uno alojado en el entorno más adecuado para su función. Esta arquitectura multi-plataforma permite un análisis profundo en el host, un procesamiento de datos centralizado y una experiencia de desarrollo moderna en estaciones de trabajo cliente.</p>
+
+            <div class="mt-8">
+                <h4 class="text-xl font-semibold mb-3 subheader">Pilares Funcionales de WCA4z</h4>
+                <div class="overflow-x-auto rounded-lg shadow-md">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-blue-100">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider w-1/4">Componente</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Función Principal</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Understand</td>
+                                <td class="px-6 py-4 text-sm text-gray-500">Realiza un análisis estático profundo del código fuente del mainframe (COBOL, JCL, etc.) para crear un "plano" detallado de la aplicación, almacenando sus metadatos en un repositorio central.</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Refactor</td>
+                                <td class="px-6 py-4 text-sm text-gray-500">Consume el análisis generado por Understand para facilitar la modernización de aplicaciones, permitiendo la extracción de lógica de negocio en servicios modulares y la refactorización de código.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Optimization</td>
+                                <td class="px-6 py-4 text-sm text-gray-500">Proporciona orientación y recomendaciones detalladas para optimizar el rendimiento de programas COBOL, identificando código ineficiente directamente en el entorno z/OS.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mt-6 text-sm text-gray-500">Antes de iniciar el proceso de despliegue, es fundamental verificar que se cumplen todos los prerrequisitos de sistema, software y conectividad para cada componente, garantizando así una implementación exitosa y estable.</p>
+            </div>
+        </section>
+
+        <!-- 1. Prerrequisitos de Sistema y Descarga de Software -->
+        <section id="prerequisitos" class="section-card">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">1. Prerrequisitos de Sistema y Descarga de Software</h3>
+            <p class="mb-6 text-gray-600">La validación exhaustiva de los prerrequisitos de hardware, software y red es un paso crítico que previene problemas durante la instalación y asegura un funcionamiento óptimo de la solución. Cada componente de WCA4z tiene requerimientos específicos para la plataforma en la que se despliega.</p>
+
+            <h4 class="text-xl font-semibold mb-3 subheader">Software Requerido</h4>
+            <p class="mb-3 text-gray-600">La implementación completa de WCA4z requiere la descarga de varios paquetes de software desde los repositorios de IBM. La siguiente tabla identifica los componentes clave.</p>
+
+            <div class="overflow-x-auto rounded-lg shadow-md mb-8">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-blue-100">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider w-1/4">Identificador de Paquete</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Descripción del Componente</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr class="bg-gray-50"><td class="px-6 py-3">M0V6WML</td><td class="px-6 py-3">IBM Application Discovery and Delivery Intelligence for IBM Z 6.1.4 Windows Multiplatform</td></tr>
+                        <tr><td class="px-6 py-3">M07K3ML</td><td class="px-6 py-3">IBM Db2 Standard - Restricted Use - Activation V11.5.8 for Linux, UNIX and Windows</td></tr>
+                        <tr class="bg-gray-50"><td class="px-6 py-3">M0R51ML</td><td class="px-6 py-3">IBM Application Discovery and Delivery Intelligence for IBM Z Activation Kit 6.1.4 Multiplatform</td></tr>
+                        <tr><td class="px-6 py-3">M0VSLML</td><td class="px-6 py-3">IBM watsonx Code Assistant for Z 2.x Multilplatform Multilingual Quick Start Guide</td></tr>
+                        <tr class="bg-gray-50"><td class="px-6 py-3">M0VSMML</td><td class="px-6 py-3">IBM watsonx Code Assistant for Z Refactoring Assistant 2.7.10 Linux Multilingual</td></tr>
+                        <tr><td class="px-6 py-3">M0VSNML</td><td class="px-6 py-3">IBM watsonx Code Assistant Developer Tools 2.7.10 Multilingual</td></tr>
+                        <tr class="bg-gray-50"><td class="px-6 py-3">M0VSPML</td><td class="px-6 py-3">z/OS host components required for IBM watsonx Code Assistant for Z Multiplatform Multiling</td></tr>
+                        <tr><td class="px-6 py-3">M0VSQML</td><td class="px-6 py-3">WCA4Z Understand Multilplatform Multilingual</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Requisitos por Plataforma -->
+            <h4 class="text-xl font-semibold mb-3 subheader">Requisitos por Plataforma</h4>
+
+            <!-- Windows (Understand) -->
+            <h5 class="text-lg font-medium text-gray-700 mt-6 mb-3">Plataforma Windows (Understand)</h5>
+            <div class="overflow-x-auto rounded-lg shadow-md mb-8">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-blue-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider w-1/4">Requisito</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider w-1/3">Detalle (Entorno de Evaluación/POC)</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Detalle (Entorno de Producción)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr class="bg-gray-50"><td class="px-6 py-3">CPU</td><td class="px-6 py-3">Intel Core i5 o equivalente</td><td class="px-6 py-3">Procesador dual Intel XEON (4 núcleos cada uno, 3 GHz+)</td></tr>
+                        <tr><td class="px-6 py-3">RAM</td><td class="px-6 py-3">32 GB</td><td class="px-6 py-3">32 GB (Mínimo)</td></tr>
+                        <tr class="bg-gray-50"><td class="px-6 py-3">Almacenamiento</td><td class="px-6 py-3">250 GB de espacio en disco asignado</td><td class="px-6 py-3">SO: 500 GB; Datos: 2 TB (disco secundario dedicado)</td></tr>
+                        <tr><td class="px-6 py-3">Sistema Operativo</td><td class="px-6 py-3">Windows Server 2022</td><td class="px-6 py-3">Windows Server 2022</td></tr>
+                        <tr class="bg-gray-50"><td class="px-6 py-3">Software Adicional</td><td class="px-6 py-3">Java 17 (Oracle Java recomendado)</td><td class="px-6 py-3">Java 17, OpenSSL</td></tr>
+                        <tr><td class="px-6 py-3">Base de Datos</td><td class="px-6 py-3">Microsoft SQL Server 2022</td><td class="px-6 py-3">Microsoft SQL Server 2022 o Db2 para LUW 11.5.5+</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Linux (Refactor) -->
+            <h5 class="text-lg font-medium text-gray-700 mt-6 mb-3">Plataforma Linux (Refactor)</h5>
+            <div class="overflow-x-auto rounded-lg shadow-md mb-8">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-blue-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider w-1/4">Requisito</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Detalle</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr class="bg-gray-50"><td class="px-6 py-3">CPU</td><td class="px-6 py-3">4 cores</td></tr>
+                        <tr><td class="px-6 py-3">RAM</td><td class="px-6 py-3">16 GB</td></tr>
+                        <tr class="bg-gray-50"><td class="px-6 py-3">Almacenamiento</td><td class="px-6 py-3">500 GB</td></tr>
+                        <tr><td class="px-6 py-3">Sistema Operativo</td><td class="px-6 py-3">Red Hat Enterprise Linux (RHEL) 8+ o Ubuntu 22.04 LTS</td></tr>
+                        <tr class="bg-gray-50"><td class="px-6 py-3">Software Adicional</td><td class="px-6 py-3">Podman versión 4 o posterior</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- z/OS (Optimization y AD Connect) -->
+            <h5 class="text-lg font-medium text-gray-700 mt-6 mb-3">Plataforma z/OS (Optimization y AD Connect)</h5>
+            <div class="overflow-x-auto rounded-lg shadow-md mb-4">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-blue-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider w-1/3">Requisito para AD Connect for Mainframe</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Detalle</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr class="bg-gray-50"><td class="px-6 py-3">Sistema Operativo</td><td class="px-6 py-3">z/OS V02.03.00 o posterior</td></tr>
+                        <tr><td class="px-6 py-3">Seguridad</td><td class="px-6 py-3">ID de usuario para STC con segmento OMVS y permisos de lectura a datasets</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="overflow-x-auto rounded-lg shadow-md mb-8">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-blue-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider w-1/3">Requisito para Code Optimization Advice</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Detalle</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr class="bg-gray-50"><td class="px-6 py-3">Sistema Operativo</td><td class="px-6 py-3">z/OS 2.4 o superior</td></tr>
+                        <tr><td class="px-6 py-3">Hardware</td><td class="px-6 py-3">IBM Z 14 o superior (z14, z15, z16)</td></tr>
+                        <tr class="bg-gray-50"><td class="px-6 py-3">Compilador</td><td class="px-6 py-3">Enterprise COBOL for z/OS 6.2 o superior</td></tr>
+                        <tr><td class="px-6 py-3">Opciones de Compilación</td><td class="px-6 py-3">Los programas a analizar deben ser compilados con las opciones ADATA y LIST</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="mt-6 text-gray-600">Una vez que se han verificado y cumplido todos los prerrequisitos, el siguiente paso es proceder con la instalación del componente central de análisis, Understand.</p>
+
+        </section>
+
+        <!-- 2. Instalación y Configuración del Componente Understand (Windows) -->
+        <section id="understand" class="section-card">
+    <h3 class="text-2xl font-bold text-gray-800 mb-4">2. Instalación y Configuración del Componente Understand (Windows)</h3>
+    <p class="mb-6 text-gray-600">El componente Understand (basado en IBM Application Discovery and Delivery Intelligence) es el motor de análisis fundamental de WCA4z. Su correcta instalación en un servidor Windows es el primer paso para construir el repositorio de metadatos de la aplicación. Esta sección detalla su despliegue y configuración.</p>
+
+    <h4 class="text-xl font-semibold mb-3 subheader">Preparación del Entorno Windows</h4>
+    
+    <ol class="list-decimal ml-6 text-gray-600 space-y-3">
+        <li><strong>Instalación y Verificación de Java 17:</strong>
+            <ul class="list-disc ml-6 mt-1 text-sm space-y-1">
+                <li>Instale Oracle Java 17 de 64 bits.</li>
+                <li>Asegúrese de que no existan otras versiones de Java en el sistema para evitar conflictos.</li>
+                <li>Configure la variable de entorno del sistema <code>JAVA_HOME</code> para que apunte al directorio de instalación de Java.</li>
+                <li>Verifique la instalación ejecutando <code>java -version</code> en una terminal.</li>
+            </ul>
+        </li>
+        <li><strong>Configuración de Microsoft SQL Server 2022:</strong>
+            <ul class="list-disc ml-6 mt-1 text-sm space-y-1">
+                <li><strong>Intercalación (Collation):</strong> Asegúrese de que la instancia de SQL Server esté configurada con una intercalación que no distinga mayúsculas de minúsculas (CI).</li>
+                <li><strong>Creación de Cuenta de Usuario:</strong>
+                    <ul class="list-circle ml-6 mt-1">
+                        <li>Cree un nuevo usuario con autenticación de SQL Server.</li>
+                        <li>A este usuario se le deben conceder los siguientes permisos a nivel de la base de datos master: <em>Crear base de datos, Crear función, Crear procedimiento, Crear tabla y Crear vista.</em></li>
+                        <li>Adicionalmente, conceda el permiso <em>Modificar cualquier base de datos</em> a nivel de servidor únicamente si se planea utilizar la funcionalidad de renombrar proyectos.</li>
+                    </ul>
+                </li>
+                <li><strong>Conexión TCP/IP:</strong> Habilite el protocolo TCP/IP para la instancia de SQL Server a través del Administrador de configuración de SQL Server para permitir conexiones remotas.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h4 class="text-xl font-semibold mt-8 mb-3 subheader">Proceso de Instalación del Servidor</h4>
+    
+    <ol class="list-decimal ml-6 text-gray-600 space-y-3">
+        <li>Ejecute el archivo de instalación del componente (<code>M0V6WML</code>).</li>
+        <li>En la página de bienvenida, haga clic en <strong>Siguiente</strong>.</li>
+        <li>Acepte los términos del acuerdo de licencia.</li>
+        <li>Especifique la ruta de instalación (ej. <code>C:\Program Files\IBM Application Discovery and Delivery Intelligence</code>) y asegúrese de tener permisos de lectura/escritura en esa ubicación.</li>
+        <li>Confirme la creación del directorio si no existe.</li>
+        <li>En la página de selección de componentes, elija los que desea instalar.</li>
+        <li>Asegúrese de que la casilla de selección <strong>IBM Application Discovery Configuration Wizard</strong> esté marcada para que el asistente de configuración se inicie automáticamente al finalizar.</li>
+        <li>Especifique la dirección IP y el puerto para el servicio de configuración.</li>
+        <li>En la página Configurar accesos directos, seleccione los accesos directos que desea crear y haga clic en <strong>Siguiente</strong>.</li>
+    </ol>
+
+    <h4 class="text-xl font-semibold mt-8 mb-3 subheader">Configuración con el Asistente de IBM AD</h4>
+    <p class="mb-3 text-gray-600">Una vez finalizada la instalación, el asistente de configuración se abrirá en un navegador web. Siga estos pasos para configurar el entorno:</p>
+    <ul class="list-disc ml-6 text-gray-600 space-y-2">
+        <li><strong>Página de Bienvenida:</strong> Haga clic en <strong>Comenzar</strong>.</li>
+        <li><strong>Configuración General:</strong> Confirme los valores autocompletados. Puede personalizar el nombre del entorno si lo desea.</li>
+        <li><strong>Rutas:</strong> Verifique las rutas predeterminadas donde se almacenarán los proyectos, archivos recuperados del mainframe, configuraciones y otros artefactos.</li>
+        <li><strong>Relational database server:</strong>
+            <ul class="list-circle ml-6 mt-1">
+                <li>Tipo de servidor: Seleccione el tipo de base de datos (SQL Server).</li>
+                <li>Host y Puerto: Ingrese la IP o el nombre del host del servidor de base de datos y el puerto (el predeterminado para SQL Server es 1433).</li>
+                <li>Credenciales: Ingrese el nombre de usuario y la contraseña de la cuenta de SQL creada en el paso de preparación.</li>
+            </ul>
+        </li>
+        <li><strong>Nombres de base de datos:</strong> Confirme los nombres predeterminados para las bases de datos de análisis, auditoría y referencias cruzadas.</li>
+        <li><strong>Servidor de base de datos Graph:</strong> Establezca y confirme una contraseña para el usuario root de GraphDB.</li>
+        <li><strong>Servidor por lotes:</strong> Revise los componentes seleccionados por defecto para el servicio por lotes.</li>
+        <li><strong>Acceso de usuario:</strong> Cree una cuenta de administrador para acceder al panel de configuración. Asegúrese de que la casilla <strong>Allow remote access</strong> esté seleccionada.</li>
+        <li><strong>Comprobación de estado:</strong> Siga las instrucciones para permitir que el asistente cree y compile un proyecto de ejemplo (GenApp) para validar que todos los componentes funcionan correctamente.</li>
+    </ul>
+
+    <h4 class="text-xl font-semibold mt-8 mb-3 subheader">Instalación del Cliente de Análisis (IBM AD Analyze Client)</h4>
+    
+    <ol class="list-decimal ml-6 text-gray-600 space-y-3">
+        <li>Descargue e instale una versión compatible de IDz (v16.0.4 recomendada).</li>
+        <li>Modifique el archivo <code>developer_for_zos.ini</code> para agregar los siguientes parámetros en la sección <code>-vmargs</code>: <code>-Dorg.osgi.framework.os.name=win32</code>, <code>-Dsun.awt.noerasebackground=true</code>, <code>-Dsun.java2d.noddraw=true</code>.</li>
+        <li>En IDz, vaya a <strong>Ayuda > Instalar nuevo software</strong>.</li>
+        <li>Haga clic en <strong>Agregar > Archivar</strong> y seleccione el archivo del kit de instalación de AD Analyze Client.</li>
+        <li>Siga los pasos del asistente para completar la instalación y reinicie IDz.</li>
+        <li>Configure la conexión al servidor Understand yendo a <strong>Ventana > Preferencias > Application Discovery > Entorno</strong>:
+            <ul class="list-circle ml-6 mt-1 text-sm">
+                <li><strong>Host:</strong> La IP o el nombre del servidor donde se instaló Understand.</li>
+                <li><strong>Port:</strong> El puerto del servidor de configuración (predeterminado: 2181).</li>
+                <li><strong>Unique ID:</strong> El ID de entorno único asignado por el servidor de configuración.</li>
+                <li><strong>Name:</strong> El nombre del entorno definido durante la configuración.</li>
+            </ul>
+        </li>
+    </ol>
+    <p class="mt-6 text-gray-600">Con la instalación exitosa de Understand y la configuración de su cliente, el motor de análisis está listo. El siguiente paso es instalar el componente Refactor, que consumirá los análisis generados para habilitar las capacidades de modernización.</p>
+</section>
+
+        <!-- 3. Instalación y Configuración del Componente Refactor (Linux) -->
+        <section id="refactor" class="section-card">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">3. Instalación y Configuración del Componente Refactor (Linux)</h3>
+            <p class="mb-6 text-gray-600">El componente Z Refactoring Assistant (Refactor) es el motor que impulsa las capacidades de modernización y extracción de servicios de WCA4z. Se ejecuta en contenedores sobre un servidor Linux y se integra directamente con los análisis generados por Understand para proporcionar a los desarrolladores herramientas de refactorización en su IDE.</p>
+
+            <h4 class="text-xl font-semibold mb-3 subheader">Prerrequisitos del Servidor Refactor</h4>
+            <div class="overflow-x-auto rounded-lg shadow-md mb-6">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-blue-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider w-1/4">Requisito</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Detalle</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr class="bg-gray-50"><td class="px-6 py-3">Sistema Operativo</td><td class="px-6 py-3">Red Hat Enterprise Linux (RHEL) 8+ o Ubuntu 22.04</td></tr>
+                        <tr><td class="px-6 py-3">Recursos Mínimos</td><td class="px-6 py-3">4 cores de CPU, 16 GB de RAM, 500 GB de disco</td></tr>
+                        <tr class="bg-gray-50"><td class="px-6 py-3">Software Adicional</td><td class="px-6 py-3">Podman versión 4 o posterior</td></tr>
+                        <tr><td class="px-6 py-3">Integración Clave</td><td class="px-6 py-3">El proyecto de aplicación (ej. GenApp) ya debe estar completamente construido (built) en el componente Understand antes de poder ser utilizado por Refactor.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="mb-4 text-sm text-red-700 font-medium p-3 bg-red-100 rounded-lg border border-red-300"><strong>Nota de Deprecación Importante:</strong> La interfaz de usuario web (Web UI) de Z Refactoring Assistant ha sido desaprobada y se eliminará en una próxima versión. La extensión de Visual Studio Code para RA debe utilizarse para todos los proyectos nuevos.</p>
+
+            <h4 class="text-xl font-semibold mt-8 mb-3 subheader">Proceso de Instalación y Despliegue</h4>
+
+            <h5 class="text-lg font-medium text-gray-700 mt-6 mb-3">Fase 1: Configuración del Servidor RA</h5>
+            <ol class="list-style-decimal ml-6 text-gray-600 space-y-3">
+                <li><strong>Instalación de Contenedores:</strong> Descargue el archivo de Z Refactoring Assistant, extráigalo y ejecute el script <code>./setup.sh</code> para instalar las imágenes del contenedor necesarias.</li>
+                <li><strong>Configuración de Propiedades:</strong> Edite el archivo <code>config/config.properties</code> y establezca los parámetros de conexión, siendo el más importante el <code>ENVIRONMENT_ID</code> del entorno Understand con el que se va a integrar.</li>
+                <li><strong>Inicio del Servidor:</strong> Ejecute el script <code>./start.sh</code> para desplegar e iniciar el servidor de Refactor.</li>
+            </ol>
+
+            <h5 class="text-lg font-medium text-gray-700 mt-6 mb-3">Fase 2: Configuración del Cliente VS Code</h5>
+            <ol class="list-style-decimal ml-6 text-gray-600 space-y-3">
+                <li><strong>Instalar Extensión:</strong> En Visual Studio Code, instale la extensión <strong>Z Refactoring Assistant</strong> desde el marketplace.</li>
+                <li><strong>Configurar URL del Servidor:</strong> En la configuración de usuario de VS Code, establezca la propiedad <strong>Refactoring Assistant Server: URL</strong> con la dirección del servidor Refactor recién desplegado.</li>
+                <li><strong>Iniciar Sesión:</strong> Utilice el icono de Cuentas en VS Code para iniciar sesión (<strong>Sign in with Z Understand</strong>) con las credenciales del entorno de Understand. Tras una autenticación exitosa, podrá seleccionar el proyecto de AD que desea analizar y refactorizar.</li>
+            </ol>
+            <p class="mt-6 text-gray-600">Con los componentes de análisis (Understand) y refactorización (Refactor) listos, el siguiente paso es configurar los componentes que residen en el host z/OS para completar la arquitectura de la solución.</p>
+        </section>
+
+        <!-- 4. Instalación y Configuración de Componentes Host (z/OS) -->
+        <section id="z-os" class="section-card">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">4. Instalación y Configuración de Componentes Host (z/OS)</h3>
+            <p class="mb-6 text-gray-600">El entorno z/OS aloja dos componentes críticos para la funcionalidad completa de WCA4z: AD Connect for Mainframe, que permite la extracción de código fuente y metadatos para el componente Understand, y Code Optimization Advice, que realiza el análisis de rendimiento de los programas COBOL.</p>
+
+            <h4 class="text-xl font-semibold mb-3 subheader">4.1. IBM AD Connect for Mainframe</h4>
+            <p class="mb-3 text-gray-600">Este componente actúa como un agente en el mainframe, permitiendo que Understand se conecte de forma segura para extraer código fuente, copybooks y otros metadatos directamente desde las bibliotecas PDS y otros gestores de código fuente.</p>
+
+            <h5 class="text-lg font-medium text-gray-700 mt-6 mb-3">Prerrequisitos de Instalación y Seguridad</h5>
+            <ul class="list-disc ml-6 text-gray-600 space-y-2">
+                <li><strong>Host:</strong> z/OS V02.03.00 o superior.</li>
+                <li><strong>Método:</strong> Instalación del FMID <code>HALT614</code> mediante el proceso estándar SMP/E.</li>
+                <li><strong>Seguridad:</strong>
+                    <ul class="list-circle ml-6 mt-1 text-sm">
+                        <li>Se debe definir un ID de usuario (ej. RACF) para la tarea iniciada del listener.</li>
+                        <li>Este ID de usuario debe tener un segmento OMVS definido para el uso de servicios TCP/IP.</li>
+                        <li>El ID debe tener permisos de lectura para todos los datasets que se vayan a analizar.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h5 class="text-lg font-medium text-gray-700 mt-6 mb-3">Fases de Instalación y Configuración</h5>
+            <ol class="list-decimal ml-6 text-gray-600 space-y-3">
+                <li><strong>Instalación SMP/E:</strong> Ejecute los trabajos estándar SMP/E para instalar el producto: <code>RECEIVE</code>, <code>APPLY</code> y <code>ACCEPT</code> del FMID correspondiente.</li>
+                <li><strong>Configuración de la Tarea Iniciada:</strong> Configure el PROC del listener (ej. <code>IAYLSTNR</code>) para que se ejecute como una tarea iniciada. Modifique los siguientes parámetros clave en el PROC:
+                <ul class="list-circle ml-6 mt-1 text-sm">
+                    <li><strong>PORT:</strong> El número de puerto TCP/IP que escuchará las conexiones (ej. 46000).</li>
+                    <li><strong>TCPIP:</strong> El nombre del espacio de direcciones TCP/IP del sistema.</li>
+                    <li><strong>STEPLIB:</strong> La librería de carga autorizada del agente (ej. <code>IAYV143.MVS110.LOADLIB</code>).</li>
+                </ul>
+            </li>
+            </ol>
+
+            <h4 class="text-xl font-semibold mt-8 mb-3 subheader">4.2. Asesor de Optimización de Código (COA)</h4>
+            <p class="mb-3 text-gray-600">El Asesor de Optimización de Código (COA) proporciona recomendaciones específicas para mejorar el rendimiento de programas COBOL, basándose en análisis realizados directamente en hardware IBM Z compatible.</p>
+
+            <h5 class="text-lg font-medium text-gray-700 mt-6 mb-3">Prerrequisitos del Host z/OS (Repetidos para Claridad)</h5>
+            <ul class="list-disc ml-6 text-gray-600 space-y-2">
+                <li><strong>Sistema Operativo:</strong> z/OS 2.4 o superior</li>
+                <li><strong>Hardware:</strong> IBM Z 14 o superior</li>
+                <li><strong>Compilador:</strong> Enterprise COBOL for z/OS 6.2 o superior</li>
+                <li><strong>Opciones de Compilación:</strong> Los programas a analizar deben compilarse con las opciones <code>ADATA</code> y <code>LIST</code>.</li>
+            </ul>
+
+            <h5 class="text-lg font-medium text-gray-700 mt-6 mb-3">Proceso de Instalación y Configuración</h5>
+            <ol class="list-style-decimal ml-6 text-gray-600 space-y-3">
+                <li><strong>Instalación del Componente Host:</strong> Instale el FMID <code>HAMQ210</code> mediante el proceso estándar SMP/E. Ejecute el trabajo de verificación de la instalación (<code>CQIIVPJ</code>) para confirmar que el entorno de hardware y software es compatible. Una ejecución exitosa mostrará el mensaje: <code>***Installation verification successful!***</code>.</li>
+                <li><strong>Configuración del Cliente:</strong> Instale la extensión <strong>Z Code Optimization Advice</strong> en VS Code. Configure el JCL launcher (<code>CQIINITJ</code>) en el host. Este JCL se utiliza para invocar el análisis de rendimiento de un programa COBOL específico y debe ser personalizado para apuntar a las bibliotecas de carga correctas y especificar el programa a analizar.</li>
+            </ol>
+
+            <p class="mt-6 text-gray-600">Con todos los componentes instalados en sus respectivas plataformas, es fundamental configurar y verificar la conectividad de red entre ellos para asegurar un flujo de datos correcto.</p>
+        </section>
+
+        <!-- 5. Arquitectura de Conectividad y Flujo de Datos -->
+        <section id="conectividad" class="section-card">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">5. Arquitectura de Conectividad y Flujo de Datos</h3>
+            <p class="mb-6 text-gray-600">Una correcta configuración de la red es esencial para el flujo de datos entre las plataformas distribuidas (Windows, Linux y z/OS) que componen la arquitectura de WCA4z. La comunicación bidireccional entre los componentes garantiza que el análisis, la refactorización y la optimización funcionen de manera integrada.</p>
+
+            <h4 class="text-xl font-semibold mb-3 subheader">Análisis de Conexiones Críticas</h4>
+            <div class="overflow-x-auto rounded-lg shadow-md">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-blue-100">
+                        <tr>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider w-1/4">Origen</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider w-1/4">Destino</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider w-1/6">Puerto (Defecto)</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Notas y Requisitos</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <!-- Conexión 1 -->
+                        <tr class="bg-gray-50">
+                            <td class="px-3 py-4">Understand (Windows Server)</td>
+                            <td class="px-3 py-4">SQL Server / Db2 for LUW</td>
+                            <td class="px-3 py-4">TCP 1433 / 25000 / 50000</td>
+                            <td class="px-3 py-4">El puerto debe estar habilitado para TCP/IP y permitido en el firewall.</td>
+                        </tr>
+                        <!-- Conexión 2 -->
+                        <tr>
+                            <td class="px-3 py-4">Understand (Windows Server)</td>
+                            <td class="px-3 py-4">AD Connect for Mainframe Listener (z/OS)</td>
+                            <td class="px-3 py-4">TCP 46000 (Personalizable)</td>
+                            <td class="px-3 py-4">El puerto debe configurarse en el PROC del listener (ej. IAYLSTNR). La librería de carga requiere autorización APF y el ID de la tarea iniciada necesita un segmento OMVS.</td>
+                        </tr>
+                        <!-- Conexión 3 -->
+                        <tr class="bg-gray-50">
+                            <td class="px-3 py-4">Refactor Assistant (Linux Container)</td>
+                            <td class="px-3 py-4">Understand/ADDI (Authentication Server)</td>
+                            <td class="px-3 py-4">N/A (Dependiente)</td>
+                            <td class="px-3 py-4">Refactor requiere acceso de red al servidor de autenticación de Understand (ADDI v6.1.2 iFix 1 o superior).</td>
+                        </tr>
+                        <!-- Conexión 4 -->
+                        <tr>
+                            <td class="px-3 py-4">Cliente IDE (Workstation)</td>
+                            <td class="px-3 py-4">Refactor Assistant Server (Linux)</td>
+                            <td class="px-3 py-4">TCP 9443</td>
+                            <td class="px-3 py-4">La extensión de VS Code necesita comunicarse con el servidor Refactor.</td>
+                        </tr>
+                        <!-- Conexión 5 -->
+                        <tr class="bg-gray-50">
+                            <td class="px-3 py-4">Cliente (VS Code)</td>
+                            <td class="px-3 py-4">Z Code Optimization Advice (z/OS)</td>
+                            <td class="px-3 py-4">TCP 10443 (z/OSMF) / 4035 (RSE)</td>
+                            <td class="px-3 py-4">Se utiliza Zowe/z/OSMF/RSE para enviar el JCL de análisis y leer los informes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 class="text-xl font-semibold mt-8 mb-3 subheader">Resumen de Requisitos de Red</h4>
+            <ol class="list-style-decimal ml-6 text-gray-600 space-y-3">
+                <li><strong>Apertura de Puertos en Firewall:</strong> Se debe permitir el tráfico bidireccional entre los servidores Windows/Linux y el LPAR de z/OS en los puertos especificados (ej. 1433 para SQL, 46000 para AD Connect, 9443 para Refactor, 10443 para z/OSMF).</li>
+                <li><strong>Autorización en z/OS:</strong> El componente AD Connect requiere que su librería de carga esté autorizada por APF y que el ID de usuario de su tarea iniciada tenga un segmento OMVS.</li>
+                <li><strong>Certificados:</strong> Para una comunicación segura entre los componentes, se recomienda encarecidamente la configuración de certificados TLS/SSL, a menudo implementados mediante AT-TLS en z/OS.</li>
+            </ol>
+            <p class="mt-6 text-gray-600">Una vez configuradas las conexiones, el paso final es validar que toda la arquitectura integrada funciona como se espera.</p>
+        </section>
+
+        <!-- 6. Verificación Funcional Post-Implementación -->
+        <section id="verificacion" class="section-card">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">6. Verificación Funcional Post-Implementación</h3>
+            <p class="mb-6 text-gray-600">Esta sección proporciona un conjunto de procedimientos para verificar que todos los componentes de WCA4z están correctamente instalados, configurados y comunicados entre sí. La finalización exitosa de estas pruebas confirma que la plataforma está lista para su uso en proyectos de modernización.</p>
+
+            <h4 class="text-xl font-semibold mb-3 subheader">Creación de un Proyecto de Prueba en Understand</h4>
+            <ol class="list-style-decimal ml-6 text-gray-600 space-y-3">
+                <li>Abra <strong>IBM Application Discovery Build Client</strong>.</li>
+                <li>Cree un nuevo proyecto (<strong>Archivo > Nuevo proyecto</strong>), seleccionando "Mainframe languages" como el tipo de proyecto.</li>
+                <li>Agregue archivos de código fuente al proyecto utilizando uno de los siguientes métodos:
+                    <ul class="list-disc ml-6 mt-1 text-sm space-y-1">
+                        <li><strong>Usando AD Connect:</strong> Cree y pruebe una conexión z/OS en la pestaña zOS de Build Configuration, y luego use <strong>Agregar archivos desde el sistema central</strong> para recuperar miembros.</li>
+                        <li><strong>Sin usar AD Connect:</strong> Use <strong>Agregar archivos</strong> para seleccionar los archivos de código fuente desde una ubicación local en el servidor Windows.</li>
+                    </ul>
+                </li>
+                <li>Una vez agregados los archivos, compile el proyecto haciendo clic en el icono <strong>Crear proyecto</strong>.</li>
+            </ol>
+
+            <h4 class="text-xl font-semibold mt-8 mb-3 subheader">Comprobación de la Función de Análisis</h4>
+            <p class="mb-3 text-gray-600">Verifique que los resultados del análisis son accesibles y correctos desde el cliente de IDz.</p>
+            <ol class="list-style-decimal ml-6 text-gray-600 space-y-3">
+                <li>Abra <strong>IBM Developer for z/OS (IDz)</strong> y, en la perspectiva "Application Discovery Browser", haga clic derecho en la columna "Proyecto" y seleccione <strong>Obtener lista de proyectos</strong>. Su proyecto de prueba debería aparecer.</li>
+                <li>Seleccione el proyecto y genere un gráfico <strong>Program: Callgraph</strong> para uno de los programas analizados. Verifique que el gráfico se muestra correctamente.</li>
+                <li>Genere un informe de <strong>Inventario de programas</strong> para confirmar que los artefactos han sido identificados.</li>
+                <li>Utilice la función <strong>Buscar en archivos</strong> para realizar una búsqueda de texto y validar que el contenido de los archivos es indexado y accesible.</li>
+                <li>Haga doble clic en el nombre del proyecto para abrir la vista <strong>Explorar proyecto</strong>. Seleccione un tipo de recurso (ej. Programa COBOL) y haga doble clic en un elemento de la lista para visualizar su código fuente.</li>
+            </ol>
+
+            <p class="mt-8 p-4 bg-green-100 text-green-800 border-l-4 border-green-500 rounded-lg">
+                <strong>¡Finalización Exitosa!</strong> La finalización exitosa de estos pasos de verificación confirma que la plataforma IBM watsonx Code Assistant for z está correctamente instalada, configurada y lista para ser utilizada en proyectos de análisis y modernización de aplicaciones mainframe.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="header-bg text-white mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            Guía de Implementación Técnica - WCA4z. Documento Referencial para PoC.
+        </div>
+    </footer>
+
+</body>
+</html>
